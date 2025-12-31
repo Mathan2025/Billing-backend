@@ -1,0 +1,31 @@
+import mongoose from "mongoose";
+
+const itemSchema = new mongoose.Schema({
+  description: String,
+  width: Number,
+  height: Number,
+  rate: Number,
+  qty: Number,
+  price: Number
+});
+
+const quoteSchema = new mongoose.Schema(
+  {
+    companyName: String,
+    address: String,
+    gstnin: String,
+    quoteNumber: String,
+    date: Date,
+    advance:Number,
+    gstRate:Number,
+    customerName: String,
+    customerMobile: Number,
+    tidyName:String,
+    tidyMobile:Number,
+    items: [itemSchema],
+    totalAmount: Number
+  },
+  { timestamps: true }
+);
+
+export default mongoose.model("quotes", quoteSchema);
