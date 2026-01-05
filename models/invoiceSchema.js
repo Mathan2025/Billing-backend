@@ -18,6 +18,7 @@ const invoiceSchema = new mongoose.Schema(
     date: Date,
     advance:Number,
     gstRate:Number,
+    discountRate:Number,
     customerName: String,
     customerMobile: Number,
     tidyName:String,
